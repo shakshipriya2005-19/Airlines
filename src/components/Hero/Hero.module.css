@@ -1,0 +1,248 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--navbar-height) var(--space-xl) var(--space-3xl);
+}
+
+.bgGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #060e1f 0%, #0B1F3A 40%, #0d2d5e 70%, #0a1e4a 100%);
+  z-index: 0;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(58,134,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58,134,255,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 0;
+}
+
+/* Clouds */
+.clouds { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.cloud {
+  position: absolute;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.04);
+  filter: blur(8px);
+}
+.cloud1 { width: 300px; height: 80px; top: 20%; left: -5%; animation: floatCloud 14s ease-in-out infinite; }
+.cloud2 { width: 200px; height: 60px; top: 35%; right: -3%; animation: floatCloud 18s ease-in-out infinite reverse; }
+.cloud3 { width: 400px; height: 100px; bottom: 30%; left: 20%; animation: floatCloud 22s ease-in-out infinite; }
+.cloud4 { width: 150px; height: 50px; top: 55%; right: 10%; animation: floatCloud 12s ease-in-out infinite reverse; }
+
+/* Plane */
+.planeWrap {
+  position: absolute;
+  top: 28%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  height: 60px;
+}
+.plane {
+  width: 140px;
+  filter: drop-shadow(0 0 12px rgba(76,201,240,0.5));
+  animation: planeFly 8s ease-in-out infinite;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Stars */
+.stars { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.star {
+  position: absolute;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-top: 3rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(76,201,240,0.12);
+  border: 1px solid rgba(76,201,240,0.3);
+  color: var(--color-accent);
+  padding: 0.4rem 1.2rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-lg);
+  animation: fadeInUp 0.6s ease both;
+}
+.badgeDot {
+  width: 8px; height: 8px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  animation: fadeInUp 0.7s ease 0.1s both;
+}
+.titleLine1 {
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 900;
+  color: white;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+.titleLine2 {
+  font-size: clamp(1rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.55em;
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: 0.3rem;
+}
+
+.tagline {
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  color: rgba(255,255,255,0.6);
+  font-style: italic;
+  margin: var(--space-md) 0;
+  animation: fadeInUp 0.7s ease 0.2s both;
+}
+
+.description {
+  color: rgba(255,255,255,0.7);
+  font-size: 1rem;
+  max-width: 540px;
+  margin: 0 auto var(--space-xl);
+  animation: fadeInUp 0.7s ease 0.3s both;
+}
+.description strong { color: var(--color-accent); }
+
+.actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3xl);
+  animation: fadeInUp 0.7s ease 0.4s both;
+}
+.btnHero { font-size: 1rem; padding: 0.85rem 2rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+.spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loadingBtn {
+  opacity: 0.85;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+
+/* Stats Row */
+.statsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+  animation: fadeInUp 0.7s ease 0.5s both;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg) var(--space-2xl);
+  backdrop-filter: blur(10px);
+}
+.stat { text-align: center; }
+.statNum {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.statLabel {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+.statDivider { width: 1px; height: 40px; background: rgba(255,255,255,0.15); }
+
+/* Scroll Indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeIn 1s ease 1s both;
+}
+.scrollIndicator span { font-size: 0.72rem; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; }
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(76,201,240,0.6), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.6; }
+  50% { transform: scaleY(1.3); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .content { padding-top: 2rem; }
+  .statsRow { gap: var(--space-lg); padding: var(--space-md) var(--space-lg); }
+  .statDivider { display: none; }
+  .actions { flex-direction: column; align-items: center; }
+  .btnHero { width: 100%; max-width: 260px; justify-content: center; }
+
+  /* Reduce heavy heading spacing and large decorative element sizes on mobile */
+  .titleLine1 { letter-spacing: 0.06em; font-size: clamp(2rem, 9vw, 3.5rem); }
+  .titleLine2 { letter-spacing: 0.25em; font-size: clamp(0.9rem, 3.5vw, 1.6rem); }
+  .cloud1 { width: 180px; height: 50px; left: -8%; }
+  .cloud2 { width: 140px; height: 40px; right: -6%; }
+  .cloud3 { width: 220px; height: 70px; left: 12%; bottom: 28%; }
+  .cloud4 { width: 120px; height: 36px; right: 8%; }
+  .plane { width: 110px; }
+}

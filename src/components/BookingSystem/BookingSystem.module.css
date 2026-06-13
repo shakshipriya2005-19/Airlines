@@ -1,0 +1,204 @@
+.section { padding: var(--space-4xl) var(--space-xl); background: linear-gradient(180deg, #f0f4ff 0%, #e8efff 100%); }
+.label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; color: var(--color-secondary); text-transform: uppercase; margin-bottom: var(--space-sm); }
+
+/* Stepper */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.stepWrap { display: flex; align-items: center; gap: var(--space-sm); }
+.stepDot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface-dark);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition-md);
+  flex-shrink: 0;
+}
+.stepActive { background: linear-gradient(135deg, var(--color-secondary), var(--color-accent)); color: white; box-shadow: 0 4px 15px rgba(58,134,255,0.4); }
+.stepDone { background: var(--status-ontime); color: white; }
+.stepLabel { font-size: 0.78rem; font-weight: 500; color: var(--color-text-muted); white-space: nowrap; }
+.stepLabelActive { color: var(--color-secondary); font-weight: 700; }
+.stepLine { width: 40px; height: 2px; background: var(--color-border); border-radius: 2px; }
+.stepLineDone { background: var(--status-ontime); }
+
+.card {
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.stepContent { padding: var(--space-2xl); }
+.stepTitle { font-size: 1.3rem; font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-xl); }
+.stepActions { display: flex; justify-content: flex-end; gap: var(--space-md); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }
+
+/* Flight List */
+.flightList { display: flex; flex-direction: column; gap: var(--space-md); }
+.flightRow {
+  display: flex; align-items: center; gap: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-md);
+}
+.flightRow:hover { border-color: var(--color-secondary); background: var(--color-surface); }
+.flightRowSelected { border-color: var(--color-secondary); background: rgba(58,134,255,0.04); }
+.frRadio { flex-shrink: 0; }
+.frRadioDot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--color-border); transition: all var(--transition-fast); }
+.frRadioActive { border-color: var(--color-secondary); background: var(--color-secondary); box-shadow: 0 0 0 3px rgba(58,134,255,0.15); }
+.frRoute { display: flex; align-items: center; gap: var(--space-sm); }
+.frCode { font-size: 1.2rem; font-weight: 800; font-family: var(--font-heading); color: var(--color-primary); }
+.frArrow { font-size: 0.9rem; color: var(--color-secondary); }
+.frInfo { flex: 1; display: flex; flex-direction: column; font-size: 0.88rem; color: var(--color-text); }
+.frMeta { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 2px; }
+.frPrice { font-size: 1.1rem; font-weight: 800; color: var(--color-primary); font-family: var(--font-heading); white-space: nowrap; }
+
+/* Flight Summary Banner */
+.flightSummary {
+  display: flex; align-items: center; gap: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  background: linear-gradient(135deg, rgba(58,134,255,0.06), rgba(76,201,240,0.06));
+  border: 1px solid rgba(58,134,255,0.15);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.fsRoute { font-size: 1.2rem; font-weight: 800; font-family: var(--font-heading); color: var(--color-primary); }
+.fsDetail { font-size: 0.85rem; color: var(--color-text-muted); flex: 1; }
+.fsPrice { font-size: 1.1rem; font-weight: 800; color: var(--color-secondary); }
+
+/* Form Grid */
+.formGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-lg); }
+.formField { display: flex; flex-direction: column; gap: 6px; }
+.formLabel { font-size: 0.78rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.formInput {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  width: 100%;
+}
+.formInput:focus { outline: none; border-color: var(--color-secondary); box-shadow: 0 0 0 3px rgba(58,134,255,0.1); }
+
+/* Payment */
+.paymentCard { border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; }
+.paymentHeader {
+  display: flex; align-items: center; gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: white;
+}
+.paymentIcon { font-size: 1.8rem; }
+.paymentTitle { font-size: 1rem; font-weight: 700; font-family: var(--font-heading); }
+.paymentSub { font-size: 0.75rem; opacity: 0.7; }
+.paymentBreakdown { padding: var(--space-lg) var(--space-xl); border-bottom: 1px solid var(--color-border); }
+.paymentRow { display: flex; justify-content: space-between; padding: 0.5rem 0; font-size: 0.9rem; color: var(--color-text-muted); border-bottom: 1px dashed var(--color-border); }
+.paymentRow:last-child { border-bottom: none; }
+.paymentTotal { font-weight: 800; font-size: 1.05rem; color: var(--color-primary); margin-top: var(--space-sm); padding-top: var(--space-sm); }
+.paymentMock { padding: var(--space-xl); display: flex; gap: var(--space-xl); align-items: center; flex-wrap: wrap; }
+.mockCard {
+  width: 200px; height: 120px;
+  background: linear-gradient(135deg, var(--color-primary), #1a3a6e);
+  border-radius: 12px;
+  padding: var(--space-md);
+  color: white;
+  display: flex; flex-direction: column; justify-content: space-between;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+}
+.mockCardChip { width: 28px; height: 20px; background: gold; border-radius: 4px; }
+.mockCardNum { font-size: 0.9rem; letter-spacing: 0.2em; font-family: monospace; }
+.mockCardHolder { font-size: 0.75rem; opacity: 0.8; letter-spacing: 0.08em; }
+.mockInputs { display: flex; flex-direction: column; gap: var(--space-md); flex: 1; }
+.mockNote { padding: var(--space-md) var(--space-xl); font-size: 0.78rem; color: var(--status-delayed); background: rgba(245,158,11,0.08); }
+
+/* Confirmation */
+.confirmation {
+  padding: var(--space-3xl);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-xl);
+  text-align: center;
+}
+.confIcon { font-size: 4rem; animation: bounce 1s ease infinite alternate; }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+.confTitle { font-size: 2rem; font-weight: 800; color: var(--color-primary); }
+.confSub { color: var(--color-text-muted); font-size: 1rem; }
+
+/* Ticket */
+.ticket {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.ticketHeader {
+  background: linear-gradient(135deg, var(--color-primary), #1a3a6e);
+  color: white;
+  padding: var(--space-md) var(--space-xl);
+  display: flex; justify-content: space-between;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+}
+.ticketRoute {
+  display: flex; align-items: center; gap: var(--space-lg);
+  padding: var(--space-xl);
+  background: linear-gradient(135deg, rgba(58,134,255,0.05), rgba(76,201,240,0.05));
+}
+.ticketCity { text-align: center; display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; color: var(--color-text-muted); }
+.ticketCode { font-size: 2rem; font-weight: 900; font-family: var(--font-heading); color: var(--color-primary); }
+.ticketMiddle { flex: 1; display: flex; align-items: center; gap: var(--space-sm); font-size: 1.2rem; color: var(--color-secondary); }
+.ticketLine { flex: 1; height: 2px; background: linear-gradient(90deg, var(--color-secondary), var(--color-accent)); }
+.ticketDetails {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px; background: var(--color-border);
+  border-top: 1px solid var(--color-border);
+}
+.tdItem {
+  display: flex; flex-direction: column; padding: var(--space-md) var(--space-lg);
+  background: white; gap: 4px;
+}
+.tdItem span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); }
+.tdItem strong { font-size: 0.88rem; font-weight: 700; color: var(--color-primary); }
+.ticketFooter {
+  display: flex; justify-content: space-around;
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-surface);
+  border-top: 2px dashed var(--color-border);
+}
+.tfItem { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tfItem span { font-size: 0.65rem; text-transform: uppercase; color: var(--color-text-muted); letter-spacing: 0.08em; }
+.tfItem strong { font-size: 0.85rem; font-family: monospace; color: var(--color-primary); letter-spacing: 0.1em; }
+.barcode {
+  display: flex; align-items: flex-end; justify-content: center; gap: 2px;
+  padding: var(--space-md) var(--space-xl) var(--space-lg);
+  background: white;
+}
+.barcodeBar { width: 3px; background: var(--color-primary); border-radius: 1px; }
+
+@media (max-width: 768px) {
+  .section { padding: var(--space-3xl) var(--space-md); }
+  .stepContent { padding: var(--space-lg); }
+  .stepper { gap: var(--space-xs); }
+  .stepLabel { display: none; }
+  .flightRow { flex-wrap: wrap; gap: var(--space-sm); }
+  .stepActions { flex-direction: column; }
+  .stepActions .btn { width: 100%; justify-content: center; }
+  .paymentMock { flex-direction: column; }
+  .ticketDetails { grid-template-columns: 1fr 1fr; }
+}

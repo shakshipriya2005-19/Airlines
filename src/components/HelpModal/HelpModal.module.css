@@ -1,0 +1,241 @@
+.floatingButton {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px 0 rgba(11, 31, 58, 0.37);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2000;
+  transition: all var(--transition-md);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.floatingButton:hover {
+  transform: translateY(-4px) scale(1.05);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(58, 134, 255, 0.3), var(--shadow-glow);
+  border-color: var(--color-accent);
+}
+
+.floatingButton:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+.icon {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.tooltip {
+  position: absolute;
+  right: 68px;
+  background: var(--color-primary);
+  color: white;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  pointer-events: none;
+  transition: all var(--transition-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.floatingButton:hover .tooltip {
+  opacity: 1;
+  transform: translateX(0px);
+}
+
+/* Modal Content Styles */
+.modalHeader {
+  padding: var(--space-xl) var(--space-xl) var(--space-md) var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modalHeader h3 {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.modalHeader p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.modalBody {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.accordionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.accordionItem {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: white;
+}
+
+.accordionTitle {
+  width: 100%;
+  padding: 0.9rem var(--space-md);
+  background: var(--color-surface);
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  text-align: left;
+}
+
+.accordionTitle:hover {
+  background: var(--color-surface-dark);
+}
+
+.accordionActive {
+  background: var(--color-surface-dark);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.arrowIcon {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.accordionContent {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+  padding: 0 var(--space-md);
+  background: white;
+}
+
+.accordionShow {
+  max-height: 180px;
+  padding: var(--space-md);
+}
+
+.contentParagraph {
+  font-size: 0.88rem;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* WhatsApp Box */
+.whatsappBox {
+  background: rgba(37, 211, 102, 0.06);
+  border: 1px solid rgba(37, 211, 102, 0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-top: var(--space-sm);
+}
+
+.whatsappInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.waIcon {
+  font-size: 2.2rem;
+  color: #25d366;
+}
+
+.whatsappInfo h5 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.whatsappInfo p {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin: 2px 0 0 0;
+}
+
+.whatsappBtn {
+  background: #25d366;
+  color: white;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-body);
+}
+
+.whatsappBtn:hover {
+  background: #1ebd54;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+}
+
+.whatsappBtn:active {
+  transform: translateY(0);
+}
+
+.btnWaIcon {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 576px) {
+  .whatsappBox {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .whatsappInfo {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+}
+
+.modalFooter {
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}

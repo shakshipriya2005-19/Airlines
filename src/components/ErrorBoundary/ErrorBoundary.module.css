@@ -1,0 +1,134 @@
+.errorContainer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d2347 0%, #1a3a6e 100%);
+  z-index: 99999;
+  padding: var(--space-lg);
+}
+
+.errorContent {
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 60px rgba(11, 31, 58, 0.3);
+  padding: var(--space-3xl);
+  max-width: 500px;
+  text-align: center;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.errorIcon {
+  font-size: 3rem;
+  margin-bottom: var(--space-lg);
+  display: block;
+}
+
+.errorTitle {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+  font-weight: 800;
+}
+
+.errorMessage {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+.errorDetails {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  text-align: left;
+  border: 1px solid var(--color-border);
+}
+
+.errorSummary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-primary);
+  user-select: none;
+}
+
+.errorSummary:hover {
+  opacity: 0.8;
+}
+
+.errorStack {
+  background: var(--color-surface-dark);
+  color: #10b981;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  overflow-x: auto;
+  margin-top: var(--space-md);
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.errorActions {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.resetBtn,
+.homeBtn {
+  flex: 1;
+}
+
+.warningText {
+  color: #ef4444;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+  padding: var(--space-md);
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+@media (max-width: 480px) {
+  .errorContainer {
+    padding: var(--space-md);
+  }
+
+  .errorContent {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+
+  .errorIcon {
+    font-size: 2.5rem;
+  }
+
+  .errorTitle {
+    font-size: 1.2rem;
+  }
+
+  .errorActions {
+    flex-direction: column;
+  }
+
+  .errorStack {
+    font-size: 0.65rem;
+  }
+}

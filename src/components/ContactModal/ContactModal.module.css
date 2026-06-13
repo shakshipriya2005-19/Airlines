@@ -1,0 +1,291 @@
+.floatingButton {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.15));
+  border: 2px solid rgba(16, 185, 129, 0.4);
+  color: #10b981;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-md);
+  z-index: 1999;
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.2);
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+.floatingButton:hover {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.25));
+  border-color: #10b981;
+  box-shadow: 0 12px 40px rgba(16, 185, 129, 0.4);
+}
+
+.floatingButton:active {
+  transform: scale(0.95);
+}
+
+.icon {
+  font-size: 1.4rem;
+}
+
+.tooltip {
+  position: absolute;
+  left: 68px;
+  background: #10b981;
+  color: white;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+  transition: all var(--transition-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.floatingButton:hover .tooltip {
+  opacity: 1;
+  transform: translateX(0px);
+}
+
+/* Modal Content */
+.modalHeader {
+  padding: var(--space-xl) var(--space-xl) var(--space-md) var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(5, 150, 105, 0.03));
+}
+
+.modalHeader h3 {
+  font-size: 1.5rem;
+  color: #10b981;
+  margin-bottom: var(--space-xs);
+  font-weight: 800;
+}
+
+.modalHeader p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.modalBody {
+  padding: var(--space-xl);
+  max-height: 65vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+/* Channels Grid */
+.channelsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-lg);
+}
+
+.channelCard {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(5, 150, 105, 0.05));
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-md);
+  gap: var(--space-md);
+}
+
+.channelCard:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.1));
+  border-color: #10b981;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
+}
+
+.channelIconBox {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.channelIcon {
+  font-size: 1.8rem;
+  display: block;
+}
+
+.channelInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.channelLabel {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  display: block;
+}
+
+.channelValue {
+  font-size: 0.85rem;
+  color: var(--color-text);
+  font-weight: 600;
+  word-break: break-word;
+  display: block;
+  margin: 2px 0;
+}
+
+.channelSub {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  display: block;
+}
+
+/* Owner Section */
+.ownerSection {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.ownerTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin: 0 0 var(--space-lg) 0;
+}
+
+.ownerCard {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(5, 150, 105, 0.05));
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.ownerIcon {
+  font-size: 2.5rem;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ownerDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.ownerName {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+.ownerLocation {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.ownerDesc {
+  font-size: 0.8rem;
+  color: #10b981;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.modalFooter {
+  padding: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .floatingButton {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+
+  .tooltip {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+  }
+
+  .modalHeader {
+    padding: var(--space-lg);
+  }
+
+  .modalHeader h3 {
+    font-size: 1.2rem;
+  }
+
+  .modalBody {
+    padding: var(--space-lg);
+    gap: var(--space-lg);
+  }
+
+  .channelsGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .channelCard {
+    flex-direction: row;
+    text-align: left;
+    padding: var(--space-md);
+  }
+
+  .channelIconBox {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .ownerCard {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ownerDetails {
+    text-align: center;
+  }
+
+  .ownerIcon {
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,292 @@
+.main {
+  padding-top: calc(var(--navbar-height) + var(--space-xl));
+  padding-bottom: var(--space-4xl);
+  background: var(--color-surface);
+  min-height: calc(100vh - 380px);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2xl);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-top: var(--space-xs);
+}
+
+.navTabs {
+  display: flex;
+  background: var(--color-surface-dark);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.tabBtn {
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: transparent;
+  transition: all var(--transition-fast);
+}
+
+.tabBtn:hover {
+  color: var(--color-primary);
+}
+
+.tabBtn.activeTab {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.fadeContent {
+  animation: fadeIn 0.4s ease both;
+}
+
+/* Manage Section */
+.manageSection {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  animation: fadeIn 0.4s ease both;
+}
+
+.cardHeader {
+  padding: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cardHeader h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.cardHeader p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.logsTable {
+  overflow-x: auto;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 0.8fr 1.8fr 2fr 1.5fr 1.5fr 1fr 2.5fr;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-surface);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tableBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 0.8fr 1.8fr 2fr 1.5fr 1.5fr 1fr 2.5fr;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  color: var(--color-text);
+  transition: background var(--transition-fast);
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.tableRow:hover {
+  background: var(--color-surface);
+}
+
+.cancelledRow {
+  opacity: 0.5;
+}
+
+.flightId {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.route, .timing, .gateClass {
+  display: flex;
+  flex-direction: column;
+}
+
+.route strong, .timing strong, .gateClass strong {
+  color: var(--color-primary);
+}
+
+.route small, .timing small, .gateClass small {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.statusCell {
+  display: flex;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badgeOntime { background: rgba(16, 185, 129, 0.12); color: var(--status-ontime); }
+.badgeDelayed { background: rgba(245, 158, 11, 0.12); color: var(--status-delayed); }
+.badgeBoarding { background: rgba(58, 134, 255, 0.12); color: var(--status-boarding); }
+.badgeLanded { background: rgba(99, 102, 241, 0.12); color: var(--status-landed); }
+.badgeCancelled { background: rgba(239, 68, 68, 0.12); color: var(--status-cancelled); }
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+  color: white;
+}
+
+.actionBtnDelay { background: var(--status-delayed); }
+.actionBtnDelay:hover { filter: brightness(1.1); }
+.actionBtnBoard { background: var(--status-boarding); }
+.actionBtnBoard:hover { filter: brightness(1.1); }
+.actionBtnLand { background: var(--status-landed); }
+.actionBtnLand:hover { filter: brightness(1.1); }
+.actionBtnCancel { background: var(--status-cancelled); }
+.actionBtnCancel:hover { filter: brightness(1.1); }
+
+.noAction {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  font-style: italic;
+}
+
+/* Schedule Section */
+.scheduleSection {
+  display: flex;
+  justify-content: center;
+  animation: fadeIn 0.4s ease both;
+}
+
+.formContainer {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-2xl);
+  width: 100%;
+  max-width: 680px;
+}
+
+.formContainer h3 {
+  font-size: 1.35rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.formContainer p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xl);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (max-width: 576px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.formField label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.formField select, .formField input {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: all var(--transition-md);
+}
+
+.formField select:focus, .formField input:focus {
+  border-color: var(--color-secondary);
+  background: white;
+  box-shadow: 0 0 10px rgba(58, 134, 255, 0.15);
+}
+
+@media (max-width: 992px) {
+  .tableHeader, .tableRow {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .aircraft, .gateClass, .timing { display: none; }
+}

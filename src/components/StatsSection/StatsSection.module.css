@@ -1,0 +1,71 @@
+.section {
+  padding: var(--space-4xl) var(--space-xl);
+  background: linear-gradient(135deg, #060e1f 0%, var(--color-primary) 50%, #0d2d5e 100%);
+  position: relative;
+  overflow: hidden;
+}
+.bgShape1 {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: rgba(58,134,255,0.06);
+  top: -200px; right: -100px;
+  pointer-events: none;
+}
+.bgShape2 {
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(76,201,240,0.06);
+  bottom: -100px; left: -80px;
+  pointer-events: none;
+}
+.label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; color: var(--color-accent); text-transform: uppercase; margin-bottom: var(--space-sm); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+.card {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-md);
+  animation: fadeInUp 0.5s ease both;
+}
+.card:hover {
+  background: rgba(255,255,255,0.09);
+  transform: translateY(-6px);
+  border-color: rgba(76,201,240,0.3);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2), 0 0 20px rgba(76,201,240,0.1);
+}
+.icon { font-size: 2.2rem; margin-bottom: var(--space-md); }
+.number {
+  font-size: 2.8rem;
+  font-weight: 900;
+  font-family: var(--font-heading);
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+.suffix { font-size: 1.8rem; }
+.label2 { font-size: 0.9rem; font-weight: 700; color: white; margin-top: var(--space-sm); }
+.desc { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+@media (max-width: 768px) {
+  .section { padding: var(--space-3xl) var(--space-md); }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .number { font-size: 2rem; }
+}
