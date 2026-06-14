@@ -1,5 +1,4 @@
 import styles from './StatsSection.module.css';
-import CountUp from 'react-countup';
 import { useInView } from 'react-intersection-observer';
 
 const stats = [
@@ -36,12 +35,7 @@ export default function StatsSection() {
               <div className={styles.icon}>{s.icon}</div>
               <div className={styles.number}>
                 {inView && (
-                  <CountUp
-                    end={s.num}
-                    duration={2.5}
-                    separator=","
-                    delay={i * 0.15}
-                  />
+                  <span>{s.num.toLocaleString()}</span>
                 )}
                 <span className={styles.suffix}>{s.suffix}</span>
               </div>
